@@ -11,5 +11,18 @@ namespace EscolaAPI.Interfaces
         //Create - criar um novo curso
         void Cadastrar(Curso curso);
 
+        void Deletar(int id);
+
+        void Atualizar(int id, Curso curso);
+
+        Curso? BuscarPorId(int id);
     }
 }
+
+/*
+ * Listar todos
+Buscar por id
+Cadastrar
+Atualizar
+Deletar
+*/
