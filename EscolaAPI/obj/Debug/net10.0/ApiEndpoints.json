@@ -77,5 +77,21 @@
       }
     ],
     "ReturnTypes": []
+  },
+  {
+    "ContainingType": "EscolaAPI.Controllers.LoginController",
+    "Method": "LoginUsuario",
+    "RelativePath": "api/Login",
+    "HttpMethod": "POST",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "login",
+        "Type": "EscolaAPI.DTO.Login",
+        "IsRequired": true
+      }
+    ],
+    "ReturnTypes": []
   }
 ]

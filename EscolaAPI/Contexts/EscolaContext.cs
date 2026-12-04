@@ -22,6 +22,8 @@ public partial class EscolaContext : DbContext
 
     public virtual DbSet<Professor> Professor { get; set; }
 
+    public virtual DbSet<Usuario> Usuario { get; set; }
+
     protected override void OnModelCreating(ModelBuilder modelBuilder)
     {
         modelBuilder.Entity<Aluno>(entity =>
@@ -128,6 +130,26 @@ public partial class EscolaContext : DbContext
                 .HasMaxLength(50)
                 .IsUnicode(false)
                 .HasColumnName("nome");
+        });
+
+        modelBuilder.Entity<Usuario>(entity =>
+        {
+            entity.HasKey(e => e.IdUsuario).HasName("PK__Usuario__5B65BF976D0FE3D1");
+
+            entity.Property(e => e.IdUsuario).HasDefaultValueSql("(newid())");
+            entity.Property(e => e.Email)
+                .HasMaxLength(100)
+                .IsUnicode(false);
+            entity.Property(e => e.Nome)
+                .HasMaxLength(100)
+                .IsUnicode(false);
+            entity.Property(e => e.Perfil)
+                .HasMaxLength(20)
+                .IsUnicode(false)
+                .HasColumnName("PERFIL");
+            entity.Property(e => e.Senha)
+                .HasMaxLength(100)
+                .IsUnicode(false);
         });
 
         OnModelCreatingPartial(modelBuilder);
